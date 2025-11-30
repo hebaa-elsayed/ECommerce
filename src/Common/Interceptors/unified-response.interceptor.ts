@@ -1,0 +1,21 @@
+import { Injectable, NestInterceptor } from '@nestjs/common';
+import { ExecutionContext, CallHandler } from '@nestjs/common';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+
+@Injectable()
+export class UnifiedResponseInterceptor implements NestInterceptor {
+  intercept(context: ExecutionContext, next: CallHandler<any>) {
+    const response = context.switchToHttp().getResponse();
+
+    return next.handle().pipe(
+      map((data) => {
+        return {
+          message: 'Your request is processed successfully',
+          statusCode: response.statusCode,
+          data,
+        };
+      }),
+    );
+  }
+}

@@ -1,0 +1,39 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type OrderObject {
+  _id: ID!
+  userId: ID!
+  cartId: ID
+  paymentIntentId: String
+  address: String!
+  phone: String!
+  totalAmount: Float!
+  orderStatus: orderStatusEnum!
+  paymentMethod: paymentMethodEnum!
+}
+
+enum orderStatusEnum {
+  PENDING
+  PLACED
+  PREPARING
+  ON_WAY
+  DELIVERED
+  RETURNED
+  CANCELLED
+  REFUNDED
+}
+
+enum paymentMethodEnum {
+  CASH
+  CARD
+}
+
+type Query {
+  """Test Query"""
+  RootQueryResolver: String!
+
+  """List all orders"""
+  ListOrders: [OrderObject!]!
+}
